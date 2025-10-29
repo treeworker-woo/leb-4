@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <book id="1">
+    <title>XML入门指南</title>
+    <author>张明</author>
+    <price>35.50</price>
+  </book>
+  <book id="2">
+    <title>JavaScript高级程序设计</title>
+    <author>李华</author>
+    <price>68.00</price>
+  </book>
+  <book id="3">
+    <title>Web开发实战</title>
+    <author>王芳</author>
+    <price>52.80</price>
+  </book>
+</catalog>

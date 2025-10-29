@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图书目录</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .book {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        .title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+        .author, .price {
+            margin: 5px 0;
+            color: #666;
+        }
+        .id {
+            font-size: 0.9em;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <h1>图书目录</h1>
+    <div id="books-container"></div>
+
+    <script>
+        // 直接将XML内容嵌入在JavaScript中
+        const xmlContent = `<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <book id="1">
+    <title>XML入门指南</title>
+    <author>张明</author>
+    <price>35.50</price>
+  </book>
+  <book id="2">
+    <title>JavaScript高级程序设计</title>
+    <author>李华</author>
+    <price>68.00</price>
+  </book>
+  <book id="3">
+    <title>Web开发实战</title>
+    <author>王芳</author>
+    <price>52.80</price>
+  </book>
+</catalog>`;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const booksContainer = document.getElementById('books-container');
+            
+            try {
+                // 解析XML字符串
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlContent, 'text/xml');
+                
+                // 检查XML解析是否出错
+                const parseError = xmlDoc.getElementsByTagName('parsererror')[0];
+                if (parseError) {
+                    throw new Error('XML格式错误: ' + parseError.textContent);
+                }
+                
+                // 获取所有book元素
+                const books = xmlDoc.getElementsByTagName('book');
+                
+                // 显示每本书的信息
+                for (let i = 0; i < books.length; i++) {
+                    const book = books[i];
+                    const id = book.getAttribute('id');
+                    const title = book.getElementsByTagName('title')[0].textContent;
+                    const author = book.getElementsByTagName('author')[0].textContent;
+                    const price = book.getElementsByTagName('price')[0].textContent;
+                    
+                    const bookElement = document.createElement('div');
+                    bookElement.className = 'book';
+                    bookElement.innerHTML = `
+                        <div class="title">${title}</div>
+                        <div class="author">作者：${author}</div>
+                        <div class="price">价格：¥${price}</div>
+                        <div class="id">图书ID：${id}</div>
+                    `;
+                    
+                    booksContainer.appendChild(bookElement);
+                }
+            } catch (error) {
+                console.error('处理XML数据时出错:', error);
+                booksContainer.innerHTML = `<div style="color: red;">错误：${error.message}</div>`;
+            }
+        });
+    </script>
+</body>
+</html>
